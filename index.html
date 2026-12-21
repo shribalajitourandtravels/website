@@ -3,50 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shri Balaji Tour & Travels | Local & Outstation Taxi Service</title>
-  <meta name="description" content="Reliable transportation services with cars, Cruisers, vans, and buses for local trips, outstation journeys, hospital visits, airport pickup and drop, and long-distance travel." />
+  <title>Shri Balaji Tour &amp; Travels | Est. 2010 • Laxmangarh (Sikar)</title>
+  <meta name="description" content="Shri Balaji Tour & Travels (Established 2010), Near Mody University, Laxmangarh (Sikar), Rajasthan 332311. Reliable cars, Cruisers, vans, and buses for local trips, outstation journeys, hospital visits, and airport pickup & drop." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter & Playfair Display -->
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            ivory: '#FAF7F0',
+            parchment: '#F4EFE3',
             navy: {
               DEFAULT: '#1B245B',
-              dark: '#111942',
-              light: '#273480',
+              dark: '#121942',
+              light: '#29357E',
             },
             gold: {
-              DEFAULT: '#F2C94C',
-              dark: '#E5A93B',
-              soft: '#FDF6DC',
+              DEFAULT: '#C99A2E',
+              bright: '#F2C94C',
+              soft: '#FBF3DC',
+              border: '#DFC072',
             },
+            crimson: '#B91C1C',
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
             serif: ['Playfair Display', 'Georgia', 'serif'],
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            },
-            pulseSoft: {
-              '0%, 100%': { boxShadow: '0 0 0 0 rgba(242, 201, 76, 0.55)' },
-              '50%': { boxShadow: '0 0 0 12px rgba(242, 201, 76, 0)' },
-            },
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
         },
       },
@@ -54,18 +44,35 @@
   </script>
 
   <style>
-    /* Subtle animated hero mesh background */
-    .hero-bg {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(242, 201, 76, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(229, 169, 59, 0.14) 0%, transparent 42%),
-        linear-gradient(135deg, #0d1333 0%, #111942 45%, #1B245B 100%);
+    /* Classical subtle paper/parchment background texture */
+    body {
+      background-color: #FAF7F0;
+      background-image: radial-gradient(rgba(201, 154, 46, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #1F2937;
+    }
+
+    /* Decorative gold hairline divider with center diamond */
+    .heritage-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .heritage-divider::before,
+    .heritage-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C99A2E, transparent);
     }
 
     /* Scroll reveal animations */
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
+      transform: translateY(22px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .reveal.visible {
@@ -73,64 +80,150 @@
       transform: translateY(0);
     }
 
-    /* Selected vehicle card highlight */
-    .vehicle-card.selected {
-      border-color: #E5A93B;
-      background: linear-gradient(180deg, #fffdf4 0%, #ffffff 100%);
-      box-shadow: 0 14px 32px rgba(229, 169, 59, 0.2);
+    /* Double-border heritage frame */
+    .heritage-frame {
+      position: relative;
+      border: 1px solid #DFC072;
+      box-shadow: 0 18px 45px rgba(27, 36, 91, 0.07);
+    }
+    .heritage-frame::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 154, 46, 0.35);
+      border-radius: inherit;
+      pointer-events: none;
     }
 
-    /* Lightbox modal transition */
-    #lightbox {
-      transition: opacity 0.25s ease;
+    /* Soft modal entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.35s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden pb-20 md:pb-0">
+<body class="font-sans antialiased overflow-x-hidden pb-20 md:pb-0">
 
-  <!-- Glassmorphism Sticky Navbar -->
-  <header class="sticky top-0 z-40 bg-navy-dark/85 backdrop-blur-md border-b border-white/10 shadow-lg">
+  <!-- Toast Notification (for Copy Phone Number feedback) -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] hidden bg-navy text-ivory px-5 py-2.5 rounded-full shadow-xl border border-gold text-xs sm:text-sm font-semibold tracking-wide">
+    Copied to clipboard!
+  </div>
+
+  <!-- 1. Welcome / "Thank You for Your Trust" Launch Modal -->
+  <div id="welcomeModal" class="hidden fixed inset-0 z-[90] bg-navy-dark/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeWelcomeModal()">
+    <div class="modal-animate relative w-full max-w-lg bg-ivory rounded-3xl border-2 border-gold shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <!-- Top Gold Accent Bar -->
+      <div class="h-2 bg-gradient-to-r from-navy via-gold to-crimson"></div>
+
+      <!-- Close X Button -->
+      <button onclick="closeWelcomeModal()" aria-label="Close welcome dialog" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-gold-border text-navy hover:bg-navy hover:text-ivory transition-colors flex items-center justify-center font-bold shadow-sm cursor-pointer">
+        ✕
+      </button>
+
+      <div class="p-6 sm:p-8 text-center">
+        <!-- Logo -->
+        <img
+          src="logo.png"
+          alt="Shri Balaji Tour & Travels Logo"
+          class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full border-2 border-gold bg-white object-cover shadow-md mb-3"
+          onerror="this.onerror=null;this.src='https://placehold.co/120x120/1B245B/F2C94C?text=SB';"
+        />
+
+        <!-- Gold Badge -->
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-soft border border-gold-border text-navy font-bold text-[11px] uppercase tracking-[0.18em] mb-3">
+          ★ Serving Since 2010 • 16+ Years of Trust ★
+        </span>
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mb-1">
+          Thank You for Your Trust!
+        </h2>
+        <p class="font-serif italic text-sm text-navy mb-3">Shri Balaji Tour &amp; Travels — Laxmangarh (Sikar)</p>
+
+        <!-- Multilingual Welcome Lines -->
+        <div class="bg-white rounded-2xl border border-gold-border/60 p-3.5 mb-5 text-xs sm:text-sm space-y-1 shadow-sm">
+          <p class="font-semibold text-navy">आपां री सेवा करबा खातर हमेसा खुश अने उत्साहित छां — आपां सूं मिलबा रो इंतज़ार छे।</p>
+          <p class="text-slate-700 font-medium">आपकी सेवा के लिए हमेशा तत्पर और उत्साहित हैं।</p>
+          <p class="text-slate-500 italic">Grateful for 16+ years of safe journeys together.</p>
+        </div>
+
+        <!-- Direct Contacts inside Popup -->
+        <div class="grid sm:grid-cols-2 gap-3 mb-5 text-left">
+          <!-- Rajendra -->
+          <div class="bg-white rounded-2xl p-3.5 border border-gold shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold">Primary Contact</p>
+            <p class="font-serif font-bold text-navy text-base">Rajendra</p>
+            <p class="text-xs font-bold text-slate-800 mb-2.5">+91 97994 70694</p>
+            <div class="flex gap-1.5">
+              <a href="tel:+919799470694" class="flex-1 text-center py-1.5 rounded-full bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-colors">Call</a>
+              <a href="https://wa.me/919799470694?text=Hello%20Shri%20Balaji%20Tour%20%26%20Travels%2C%20I%20would%20like%20to%20book%20a%20ride." target="_blank" rel="noopener" class="flex-1 text-center py-1.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#1fb958] transition-colors">WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Avinash -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Secondary Contact</p>
+            <p class="font-serif font-bold text-navy text-base">Avinash</p>
+            <p class="text-xs font-bold text-slate-800 mb-2.5">+91 86906 08489</p>
+            <div class="flex gap-1.5">
+              <a href="tel:+918690608489" class="flex-1 text-center py-1.5 rounded-full bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-colors">Call</a>
+              <a href="https://wa.me/918690608489?text=Hello%20Shri%20Balaji%20Tour%20%26%20Travels%2C%20I%20would%20like%20to%20book%20a%20ride." target="_blank" rel="noopener" class="flex-1 text-center py-1.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#1fb958] transition-colors">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a href="https://g.page/r/CT7ExohcHdcQEBM/review" target="_blank" rel="noopener" class="flex-1 py-2.5 px-4 rounded-full bg-gold-soft border border-gold text-navy font-bold text-xs sm:text-sm hover:bg-gold hover:text-white transition-colors">
+            ⭐ Rate Us on Google
+          </a>
+          <button onclick="closeWelcomeModal()" class="flex-1 py-2.5 px-4 rounded-full bg-navy text-ivory font-bold text-xs sm:text-sm hover:bg-navy-light transition-colors cursor-pointer">
+            Continue to Website →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Light Header / Nav -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gold-border/60 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand -->
       <a href="#top" class="flex items-center gap-3 group">
         <img
           src="logo.png"
           alt="Shri Balaji Tour & Travels Logo"
-          class="w-12 h-12 rounded-full border-2 border-gold bg-white object-cover shadow-md group-hover:scale-105 transition-transform"
+          class="w-12 h-12 rounded-full border-2 border-gold bg-white object-cover shadow-sm group-hover:scale-105 transition-transform"
           onerror="this.onerror=null;this.src='https://placehold.co/96x96/1B245B/F2C94C?text=SB';"
         />
         <div>
-          <p class="font-serif text-lg sm:text-xl font-bold text-gold leading-tight tracking-wide">Shri Balaji</p>
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-200">Tour &amp; Travels</p>
+          <p class="font-serif text-lg sm:text-xl font-bold text-crimson leading-tight">Shri Balaji Tour &amp; Travels</p>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-navy font-semibold">Est. 2010 • Laxmangarh</p>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
-        <a href="#about" class="hover:text-gold transition-colors">About</a>
-        <a href="#services" class="hover:text-gold transition-colors">Services</a>
-        <a href="#fleet" class="hover:text-gold transition-colors">Vehicles</a>
-        <a href="#gallery" class="hover:text-gold transition-colors">Real Trips</a>
-        <a href="#book" class="hover:text-gold transition-colors">Quick Book</a>
-        <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-navy">
+        <a href="#services" class="hover:text-crimson transition-colors">Services</a>
+        <a href="#fleet" class="hover:text-crimson transition-colors">Vehicles</a>
+        <a href="#gallery" class="hover:text-crimson transition-colors">Gallery</a>
+        <a href="#visiting-card" class="hover:text-crimson transition-colors">Visiting Card</a>
+        <a href="#reviews" class="hover:text-crimson transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-crimson transition-colors">Contact</a>
       </nav>
 
-      <!-- Primary Call CTA -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="tel:+919799470694"
-          class="animate-pulse-soft inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-navy-dark font-bold text-xs sm:text-sm transition-all shadow-md"
-        >
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="openWelcomeModal()" title="View Welcome Greeting" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-border bg-gold-soft text-navy hover:bg-gold hover:text-white transition-colors cursor-pointer" aria-label="Open welcome greeting">
+          🙏
+        </button>
+        <a href="tel:+919799470694" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-xs sm:text-sm shadow-sm transition-colors">
           <span>📞</span>
           <span class="hidden sm:inline">Call Rajendra</span>
-          <span class="sm:hidden">Call Now</span>
+          <span class="sm:hidden">Call</span>
         </a>
-        <!-- Mobile menu toggle -->
-        <button
-          id="menuBtn"
-          aria-label="Toggle navigation menu"
-          class="lg:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors"
-        >
+        <button id="menuBtn" aria-label="Toggle menu" class="lg:hidden p-2 rounded-xl border border-gold-border text-navy bg-ivory">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -139,489 +232,423 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-navy-dark border-t border-white/10 px-4 py-4 space-y-2 text-sm font-medium text-slate-100">
-      <a href="#about" class="block px-3 py-2 rounded-lg hover:bg-white/10">About Us</a>
-      <a href="#services" class="block px-3 py-2 rounded-lg hover:bg-white/10">Services</a>
-      <a href="#fleet" class="block px-3 py-2 rounded-lg hover:bg-white/10">Vehicles</a>
-      <a href="#gallery" class="block px-3 py-2 rounded-lg hover:bg-white/10">Real Trips Gallery</a>
-      <a href="#book" class="block px-3 py-2 rounded-lg hover:bg-white/10">Quick Booking</a>
-      <a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-white/10">Contact</a>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gold-border/40 px-4 py-3 space-y-1 text-sm font-semibold text-navy shadow-md">
+      <a href="#services" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Services</a>
+      <a href="#fleet" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Vehicles</a>
+      <a href="#gallery" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Real Trip Gallery</a>
+      <a href="#visiting-card" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Visiting Card</a>
+      <a href="#reviews" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Google Reviews</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-gold-soft">Contact</a>
+      <button onclick="openWelcomeModal(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full text-left px-3 py-2 rounded-lg hover:bg-gold-soft text-crimson">
+        🙏 View Welcome Note
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="hero-bg relative text-white overflow-hidden">
-    <!-- Decorative floating glow orbs -->
-    <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gold/10 blur-3xl animate-float"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-blue-400/10 blur-3xl"></div>
+  <!-- 3. Classical Hero Section -->
+  <section id="top" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="heritage-frame bg-white rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+      <!-- Top Gold Heritage Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-soft border border-gold-border text-navy text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] mb-6">
+        <span class="text-gold">✦</span>
+        Established 2010 • 16+ Years of Trust
+        <span class="text-gold">✦</span>
+      </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-xs sm:text-sm font-semibold mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            On-Call Doorstep Pickup • Available Daily
-          </div>
+      <!-- Emblem Logo -->
+      <img
+        src="logo.png"
+        alt="Shri Balaji Tour & Travels Official Logo"
+        class="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full border-4 border-gold bg-white object-cover shadow-lg mb-6"
+        onerror="this.onerror=null;this.src='https://placehold.co/180x180/1B245B/F2C94C?text=Shri+Balaji';"
+      />
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight mb-5">
-            Shri Balaji <span class="text-gold">Tour &amp; Travels</span>
-          </h1>
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-navy leading-[1.16] max-w-4xl mx-auto mb-4">
+        Reliable Transportation Services for <span class="text-crimson">Local &amp; Outstation</span> Travel
+      </h1>
 
-          <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-            Reliable Transportation Services for Local &amp; Outstation Travel — safe, punctual, and comfortable journeys tailored for individuals, families, and groups.
-          </p>
+      <div class="heritage-divider my-5">
+        <span class="text-gold text-sm">◆</span>
+      </div>
 
-          <!-- Dual Action Buttons -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-            <a
-              href="tel:+919799470694"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-navy-dark font-bold text-base shadow-xl transition-all hover:-translate-y-0.5"
-            >
-              📞 Call Rajendra (Primary)
-            </a>
-            <a
-              href="https://wa.me/919799470694?text=Hello%20Shri%20Balaji%20Tour%20%26%20Travels%2C%20I%20would%20like%20to%20book%20a%20vehicle."
-              target="_blank"
-              rel="noopener"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-base shadow-xl transition-all hover:-translate-y-0.5"
-            >
-              💬 WhatsApp Now
-            </a>
-          </div>
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Near Mody University, Laxmangarh (Sikar), Rajasthan - 332311<br />
+        <span class="text-sm font-medium text-navy">Cars • Cruisers • Vans • Buses — Dispatched Directly to Your Doorstep</span>
+      </p>
 
-          <!-- Trust Badges -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto lg:mx-0">
-            <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-sm">
-              <span class="text-gold text-lg">⏱️</span>
-              <span class="font-medium text-slate-100">24/7 On-Call Dispatch</span>
-            </div>
-            <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-sm">
-              <span class="text-gold text-lg">🧑‍✈️</span>
-              <span class="font-medium text-slate-100">Experienced Drivers</span>
-            </div>
-            <div class="flex items-center justify-center lg:justify-start gap-2.5 bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-sm">
-              <span class="text-gold text-lg">📍</span>
-              <span class="font-medium text-slate-100">Doorstep Pickup</span>
-            </div>
-          </div>
-        </div>
+      <!-- Primary CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-2xl mx-auto">
+        <a href="tel:+919799470694" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-sm sm:text-base shadow-md transition-all hover:-translate-y-0.5">
+          📞 Call Rajendra (+91 97994 70694)
+        </a>
+        <a href="https://wa.me/919799470694?text=Hello%20Shri%20Balaji%20Tour%20%26%20Travels%2C%20I%20would%20like%20to%20book%20a%20vehicle." target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-sm sm:text-base shadow-md transition-all hover:-translate-y-0.5">
+          💬 WhatsApp Now
+        </a>
+        <a href="https://g.page/r/CT7ExohcHdcQEBM/review" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold-soft border border-gold text-navy hover:bg-gold hover:text-white font-bold text-sm sm:text-base transition-all">
+          ⭐ Rate Us on Google
+        </a>
+      </div>
+    </div>
 
-        <!-- Right Visual Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm bg-white/10 backdrop-blur-lg border border-gold/30 rounded-3xl p-8 text-center shadow-2xl">
-            <img
-              src="logo.png"
-              alt="Shri Balaji Tour & Travels Official Emblem"
-              class="w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full border-4 border-gold bg-white shadow-2xl object-cover mb-5 animate-float"
-              onerror="this.onerror=null;this.src='https://placehold.co/220x220/1B245B/F2C94C?text=Shri+Balaji';"
-            />
-            <h2 class="font-serif text-2xl font-bold text-gold mb-2">Direct On-Call Booking</h2>
-            <p class="text-sm text-slate-200 mb-5">Cars • Cruisers • Vans • Buses</p>
-            <div class="space-y-2.5 text-left bg-navy-dark/60 rounded-2xl p-4 border border-white/10">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">Primary • Rajendra</span>
-                <a href="tel:+919799470694" class="font-bold text-gold hover:underline">+91 97994 70694</a>
-              </div>
-              <div class="h-px bg-white/10"></div>
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-300">Secondary • Avinash</span>
-                <a href="tel:+918690608489" class="font-bold text-slate-100 hover:text-gold hover:underline">+91 86906 08489</a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- Trust Strip (4 Stat Cards) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <div class="bg-white rounded-2xl border border-gold-border/60 p-5 text-center shadow-sm">
+        <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">Est. 2010</p>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">16+ Years Experience</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-gold-border/60 p-5 text-center shadow-sm">
+        <p class="font-serif text-2xl sm:text-3xl font-bold text-crimson">24/7</p>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">On-Call Dispatch</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-gold-border/60 p-5 text-center shadow-sm">
+        <p class="font-serif text-2xl sm:text-3xl font-bold text-navy">4+ Categories</p>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Cars, Cruisers, Vans, Buses</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-gold-border/60 p-5 text-center shadow-sm">
+        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Doorstep</p>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Direct Pickup</p>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-12 relative overflow-hidden">
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy via-gold to-navy"></div>
-      <div class="text-center max-w-4xl mx-auto">
-        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-dark bg-gold-soft px-3.5 py-1.5 rounded-full mb-4">About Us</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-6">Your Trusted Partner on Every Road</h2>
-        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          We provide reliable transportation services with a wide range of vehicles including cars, Cruisers, vans, and buses to meet different travel needs. Our services cover local trips, outstation journeys, hospital visits, airport pickup and drop, and long-distance travel. We focus on safety, punctuality, and comfort, offering well-maintained vehicles and experienced drivers for individuals, families, and groups. Whether it is a short trip or a long journey, we ensure a smooth and hassle-free travel experience.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Services Tabs -->
-  <section id="services" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+  <!-- 4. About & Interactive Services Section -->
+  <section id="services" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
     <div class="text-center mb-10">
-      <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-navy bg-indigo-50 px-3.5 py-1.5 rounded-full mb-3">Our Services</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-3">Choose Your Trip Type</h2>
-      <p class="text-slate-500 max-w-2xl mx-auto">Tap any service below to explore how we make your journey smooth, punctual, and comfortable.</p>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">About &amp; Services</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Our Commitment to Safe Travel</h2>
+      <p class="text-slate-600 text-base sm:text-lg max-w-4xl mx-auto leading-relaxed bg-white rounded-2xl border border-gold-border/50 p-6 sm:p-8 shadow-sm">
+        We provide reliable transportation services with a wide range of vehicles including cars, Cruisers, vans, and buses to meet different travel needs. Our services cover local trips, outstation journeys, hospital visits, airport pickup and drop, and long-distance travel. We focus on safety, punctuality, and comfort, offering well-maintained vehicles and experienced drivers for individuals, families, and groups. Whether it is a short trip or a long journey, we ensure a smooth and hassle-free travel experience.
+      </p>
     </div>
 
-    <!-- Tab Buttons -->
-    <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Travel Services">
-      <button onclick="switchService('local')" data-tab="local" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-navy text-gold shadow-md">
-        🏙️ Local Trips
+    <!-- Interactive Service Tabs -->
+    <div class="flex flex-wrap justify-center gap-2.5 mb-7" role="tablist">
+      <button onclick="switchService('local')" data-tab="local" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-navy text-ivory shadow-sm transition-all cursor-pointer">
+        🏙️ Local Trips &amp; City Travel
       </button>
-      <button onclick="switchService('outstation')" data-tab="outstation" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy">
-        🛣️ Outstation
+      <button onclick="switchService('outstation')" data-tab="outstation" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-navy border border-gold-border hover:border-navy transition-all cursor-pointer">
+        🛣️ Outstation Journeys
       </button>
-      <button onclick="switchService('airport')" data-tab="airport" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy">
-        ✈️ Airport Transfer
-      </button>
-      <button onclick="switchService('hospital')" data-tab="hospital" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy">
+      <button onclick="switchService('hospital')" data-tab="hospital" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-navy border border-gold-border hover:border-navy transition-all cursor-pointer">
         🏥 Hospital Visits
       </button>
-      <button onclick="switchService('group')" data-tab="group" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy">
-        👨‍👩‍👧‍👦 Group &amp; Family
+      <button onclick="switchService('airport')" data-tab="airport" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-navy border border-gold-border hover:border-navy transition-all cursor-pointer">
+        ✈️ Airport Pickup &amp; Drop
       </button>
     </div>
 
-    <!-- Tab Content Card -->
-    <div id="servicePanel" class="bg-white rounded-3xl shadow-xl border border-slate-100 p-7 sm:p-10 transition-all">
-      <div class="grid md:grid-cols-12 gap-8 items-center">
+    <!-- Active Service Card -->
+    <div class="bg-white rounded-3xl border border-gold-border p-7 sm:p-10 shadow-md">
+      <div class="grid md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-8">
-          <div id="serviceIcon" class="w-14 h-14 rounded-2xl bg-gold-soft text-3xl flex items-center justify-center mb-4">🏙️</div>
-          <h3 id="serviceTitle" class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-3">Local Trips &amp; City Travel</h3>
-          <p id="serviceDesc" class="text-slate-600 text-base leading-relaxed mb-5">
-            Fast, clean, and reliable rides for daily errands, shopping, personal appointments, and local city travel—dispatched directly to your doorstep whenever you call.
+          <span id="serviceIcon" class="text-4xl inline-block mb-3">🏙️</span>
+          <h3 id="serviceTitle" class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Local Trips &amp; City Travel</h3>
+          <p id="serviceDesc" class="text-slate-600 leading-relaxed mb-4">
+            Reliable rides for daily errands, shopping, college or family visits in and around Laxmangarh &amp; Sikar, dispatched directly to your doorstep on call.
           </p>
-          <ul id="servicePoints" class="grid sm:grid-cols-2 gap-2.5 text-sm font-medium text-slate-700">
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Doorstep pickup on call</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Flexible waiting times</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Well-maintained AC vehicles</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Polite local drivers</li>
+          <ul id="serviceList" class="grid sm:grid-cols-2 gap-2 text-sm font-medium text-navy">
+            <li class="flex items-center gap-2"><span class="text-gold">◆</span> Direct doorstep pickup</li>
+            <li class="flex items-center gap-2"><span class="text-gold">◆</span> Flexible waiting times</li>
+            <li class="flex items-center gap-2"><span class="text-gold">◆</span> Clean, well-maintained cars</li>
+            <li class="flex items-center gap-2"><span class="text-gold">◆</span> Polite local drivers</li>
           </ul>
         </div>
-        <div class="md:col-span-4 bg-navy rounded-2xl p-6 text-white text-center">
-          <p class="text-xs uppercase tracking-widest text-gold mb-2">Instant Dispatch</p>
-          <h4 class="font-serif text-xl font-bold mb-3">Need this service?</h4>
-          <p class="text-xs text-slate-300 mb-5">Pre-fill this trip type in the quick booking form or call Rajendra directly.</p>
-          <div class="space-y-2.5">
-            <a href="#book" onclick="prefillTripType()" class="block w-full py-2.5 rounded-full bg-gold hover:bg-gold-dark text-navy-dark font-bold text-sm transition-colors">
-              Book This Trip
-            </a>
-            <a href="tel:+919799470694" class="block w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors">
-              Call +91 97994 70694
-            </a>
-          </div>
+        <div class="md:col-span-4 bg-parchment rounded-2xl p-6 text-center border border-gold-border/60">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-crimson mb-2">Direct Dispatch</p>
+          <p class="font-serif text-lg font-bold text-navy mb-4">Ready to book this service?</p>
+          <a href="#book" class="block w-full py-2.5 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-sm transition-colors mb-2">
+            Go to Quick Booking
+          </a>
+          <a href="tel:+919799470694" class="block w-full py-2.5 rounded-full bg-white border border-gold text-navy font-bold text-sm hover:bg-gold-soft transition-colors">
+            Call +91 97994 70694
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Fleet / Vehicle Selector -->
-  <section id="fleet" class="py-14 sm:py-20 bg-slate-100/80 border-y border-slate-200/70 reveal">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-navy bg-white px-3.5 py-1.5 rounded-full border border-slate-200 mb-3">Our Fleet</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-3">Select Your Preferred Vehicle</h2>
-        <p class="text-slate-500 max-w-2xl mx-auto">Click any vehicle card to auto-select it in our Quick Booking Form below.</p>
+  <!-- 5. Vehicles We Provide (Fleet Cards) -->
+  <section id="fleet" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Our Fleet</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-2">Vehicles We Provide</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Choose your vehicle category to pre-fill it directly in the Quick Booking form below.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Cars -->
+      <div class="bg-white rounded-2xl border border-gold-border p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <span class="text-4xl inline-block mb-3">🚗</span>
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Cars (Sedans &amp; SUVs)</h3>
+          <p class="text-sm text-slate-600 mb-5">Ideal for individuals, couples, and families looking for smooth local, airport, or outstation rides.</p>
+        </div>
+        <button type="button" onclick="bookVehicle('Cars (Sedans & SUVs)')" class="w-full py-2.5 rounded-full bg-gold-soft border border-gold text-navy font-bold text-xs uppercase tracking-wider hover:bg-navy hover:text-ivory hover:border-navy transition-colors cursor-pointer">
+          Book This Vehicle
+        </button>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Cars -->
-        <button type="button" onclick="selectVehicle('Cars (Sedans & SUVs)', this)" class="vehicle-card selected text-left bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-gold transition-all shadow-sm hover:shadow-lg flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-4xl">🚗</span>
-              <span class="select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold-soft text-navy">Selected</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-navy mb-2">Cars (Sedans &amp; SUVs)</h3>
-            <p class="text-sm text-slate-600 mb-4">Comfortable sedans and spacious SUVs ideal for individuals, couples, and family travel.</p>
-          </div>
-          <p class="text-xs font-semibold text-navy-light">Best for: Local, Airport &amp; Outstation</p>
+      <!-- Cruisers -->
+      <div class="bg-white rounded-2xl border border-gold-border p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <span class="text-4xl inline-block mb-3">🚙</span>
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Cruisers</h3>
+          <p class="text-sm text-slate-600 mb-5">Spacious, sturdy multi-seater vehicles built for larger families, rural routes, and highway trips.</p>
+        </div>
+        <button type="button" onclick="bookVehicle('Cruiser')" class="w-full py-2.5 rounded-full bg-gold-soft border border-gold text-navy font-bold text-xs uppercase tracking-wider hover:bg-navy hover:text-ivory hover:border-navy transition-colors cursor-pointer">
+          Book This Vehicle
         </button>
+      </div>
 
-        <!-- Cruisers -->
-        <button type="button" onclick="selectVehicle('Cruiser', this)" class="vehicle-card text-left bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-gold transition-all shadow-sm hover:shadow-lg flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-4xl">🚙</span>
-              <span class="select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Tap to Select</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-navy mb-2">Cruisers</h3>
-            <p class="text-sm text-slate-600 mb-4">Sturdy, spacious multi-seater vehicles built for smooth highway drives and rural routes.</p>
-          </div>
-          <p class="text-xs font-semibold text-navy-light">Best for: Large Families &amp; Tours</p>
+      <!-- Vans -->
+      <div class="bg-white rounded-2xl border border-gold-border p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <span class="text-4xl inline-block mb-3">🚐</span>
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Vans</h3>
+          <p class="text-sm text-slate-600 mb-5">Comfortable group travel options perfect for pilgrimages, family functions, and outstation tours.</p>
+        </div>
+        <button type="button" onclick="bookVehicle('Van')" class="w-full py-2.5 rounded-full bg-gold-soft border border-gold text-navy font-bold text-xs uppercase tracking-wider hover:bg-navy hover:text-ivory hover:border-navy transition-colors cursor-pointer">
+          Book This Vehicle
         </button>
+      </div>
 
-        <!-- Vans -->
-        <button type="button" onclick="selectVehicle('Van', this)" class="vehicle-card text-left bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-gold transition-all shadow-sm hover:shadow-lg flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-4xl">🚐</span>
-              <span class="select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Tap to Select</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-navy mb-2">Vans</h3>
-            <p class="text-sm text-slate-600 mb-4">Generous seating and luggage space so your whole group travels together comfortably.</p>
-          </div>
-          <p class="text-xs font-semibold text-navy-light">Best for: Pilgrimages &amp; Events</p>
-        </button>
-
-        <!-- Buses -->
-        <button type="button" onclick="selectVehicle('Bus', this)" class="vehicle-card text-left bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-gold transition-all shadow-sm hover:shadow-lg flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-4xl">🚌</span>
-              <span class="select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Tap to Select</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-navy mb-2">Buses</h3>
-            <p class="text-sm text-slate-600 mb-4">Reliable large-group transport for weddings, celebrations, and long-distance group trips.</p>
-          </div>
-          <p class="text-xs font-semibold text-navy-light">Best for: Weddings &amp; Big Groups</p>
+      <!-- Buses -->
+      <div class="bg-white rounded-2xl border border-gold-border p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+        <div>
+          <span class="text-4xl inline-block mb-3">🚌</span>
+          <h3 class="font-serif text-xl font-bold text-navy mb-2">Buses</h3>
+          <p class="text-sm text-slate-600 mb-5">Reliable large-group transport for weddings, celebrations, and long-distance group journeys.</p>
+        </div>
+        <button type="button" onclick="bookVehicle('Bus')" class="w-full py-2.5 rounded-full bg-gold-soft border border-gold text-navy font-bold text-xs uppercase tracking-wider hover:bg-navy hover:text-ivory hover:border-navy transition-colors cursor-pointer">
+          Book This Vehicle
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Real Trips Photo Gallery with Lightbox -->
-  <section id="gallery" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-    <div class="text-center mb-12">
-      <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-dark bg-gold-soft px-3.5 py-1.5 rounded-full mb-3">Real Journeys</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-3">On the Road with Us</h2>
-      <p class="text-slate-500 max-w-2xl mx-auto">Our Maruti Suzuki Ertiga (<span class="font-semibold text-navy">RJ14 TG 9127</span>) conquering scenic mountain roads on real outstation trips. Tap any photo to enlarge.</p>
+  <!-- 6. Real Trip Gallery (3.jpeg, 4.jpeg, 5.jpeg) -->
+  <section id="gallery" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">On The Road</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-2">Real Trip Gallery</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Our Maruti Suzuki Ertiga (<span class="font-bold text-navy">RJ14 TG 9127</span>) on real mountain-road journeys. Click any photo to enlarge.</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
-      <!-- Image 3.jpeg -->
-      <figure onclick="openLightbox('3.jpeg', 'Maruti Suzuki Ertiga — Side profile on a scenic mountain highway')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-2xl transition-all border border-slate-100">
-        <div class="relative overflow-hidden aspect-[4/3]">
+      <figure onclick="openGalleryLightbox(0)" class="group cursor-pointer bg-white rounded-2xl p-2.5 border border-gold-border shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden rounded-xl aspect-[4/3]">
           <img
             src="3.jpeg"
             alt="Maruti Suzuki Ertiga on mountain road - side view"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Real+Trip+Photo+3';"
+            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Trip+Photo+3';"
           />
-          <div class="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/30 transition-colors flex items-center justify-center">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-white/95 text-navy font-semibold text-xs shadow-lg">🔍 View Full Photo</span>
+          <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/25 transition-colors flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-1.5 rounded-full bg-white text-navy text-xs font-bold shadow-md">🔍 Enlarge</span>
           </div>
         </div>
-        <figcaption class="p-4 text-sm font-medium text-navy flex items-center justify-between">
-          <span>Scenic Hill-Station Drive</span>
-          <span class="text-xs text-slate-400">Ertiga • Side View</span>
-        </figcaption>
+        <figcaption class="pt-3 pb-1 px-1 text-center text-sm font-semibold text-navy">Scenic Mountain Highway • Side View</figcaption>
       </figure>
 
-      <!-- Image 4.jpeg -->
-      <figure onclick="openLightbox('4.jpeg', 'Maruti Suzuki Ertiga (RJ14 TG 9127) — Ready for long-distance mountain travel')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-2xl transition-all border border-slate-100">
-        <div class="relative overflow-hidden aspect-[4/3]">
+      <figure onclick="openGalleryLightbox(1)" class="group cursor-pointer bg-white rounded-2xl p-2.5 border border-gold-border shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden rounded-xl aspect-[4/3]">
           <img
             src="4.jpeg"
             alt="Maruti Suzuki Ertiga RJ14 TG 9127 on mountain road - front view"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Real+Trip+Photo+4';"
+            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Trip+Photo+4';"
           />
-          <div class="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/30 transition-colors flex items-center justify-center">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-white/95 text-navy font-semibold text-xs shadow-lg">🔍 View Full Photo</span>
+          <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/25 transition-colors flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-1.5 rounded-full bg-white text-navy text-xs font-bold shadow-md">🔍 Enlarge</span>
           </div>
         </div>
-        <figcaption class="p-4 text-sm font-medium text-navy flex items-center justify-between">
-          <span>RJ14 TG 9127 • Mountain Pass</span>
-          <span class="text-xs text-slate-400">Front View</span>
-        </figcaption>
+        <figcaption class="pt-3 pb-1 px-1 text-center text-sm font-semibold text-navy">RJ14 TG 9127 • Front View</figcaption>
       </figure>
 
-      <!-- Image 5.jpeg -->
-      <figure onclick="openLightbox('5.jpeg', 'Maruti Suzuki Ertiga (RJ14 TG 9127) — Safe & comfortable outstation journeys')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-2xl transition-all border border-slate-100">
-        <div class="relative overflow-hidden aspect-[4/3]">
+      <figure onclick="openGalleryLightbox(2)" class="group cursor-pointer bg-white rounded-2xl p-2.5 border border-gold-border shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden rounded-xl aspect-[4/3]">
           <img
             src="5.jpeg"
             alt="Maruti Suzuki Ertiga RJ14 TG 9127 on mountain road - rear view"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Real+Trip+Photo+5';"
+            onerror="this.onerror=null;this.src='https://placehold.co/640x480/1B245B/F2C94C?text=Trip+Photo+5';"
           />
-          <div class="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/30 transition-colors flex items-center justify-center">
-            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-white/95 text-navy font-semibold text-xs shadow-lg">🔍 View Full Photo</span>
+          <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/25 transition-colors flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-1.5 rounded-full bg-white text-navy text-xs font-bold shadow-md">🔍 Enlarge</span>
           </div>
         </div>
-        <figcaption class="p-4 text-sm font-medium text-navy flex items-center justify-between">
-          <span>Outstation Valley Views</span>
-          <span class="text-xs text-slate-400">Rear View</span>
-        </figcaption>
+        <figcaption class="pt-3 pb-1 px-1 text-center text-sm font-semibold text-navy">Outstation Valley Route • Rear View</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- Why Choose Us -->
-  <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-    <div class="bg-navy rounded-3xl p-8 sm:p-12 text-white shadow-2xl">
-      <div class="text-center mb-10">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gold mb-2">Why Choose Shri Balaji Tour &amp; Travels?</h2>
-        <p class="text-slate-300 text-sm sm:text-base">Every journey is backed by care, safety, and local reliability.</p>
+  <!-- 7. Digital Visiting Card Showcase (v.jpeg) -->
+  <section id="visiting-card" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+    <div class="heritage-frame bg-white rounded-3xl p-7 sm:p-10">
+      <div class="text-center mb-7">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Save &amp; Share</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-2">Digital Visiting Card</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Save our visiting card to your phone or scan the QR code on the card to review us on Google.</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">Well-maintained vehicles</span>
+
+      <div class="max-w-2xl mx-auto">
+        <div onclick="openSingleLightbox('v.jpeg', 'Shri Balaji Tour & Travels — Official Visiting Card')" class="cursor-pointer rounded-2xl overflow-hidden border border-gold-border shadow-md hover:shadow-xl transition-all bg-parchment p-2">
+          <img
+            src="v.jpeg"
+            alt="Shri Balaji Tour & Travels Official Visiting Card"
+            class="w-full h-auto rounded-xl object-contain"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/FAF7F0/1B245B?text=Visiting+Card+(v.jpeg)';"
+          />
         </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">Experienced &amp; reliable drivers</span>
-        </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">Safe &amp; comfortable journeys</span>
-        </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">On-time &amp; hassle-free service</span>
-        </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">Short trips &amp; long journeys</span>
-        </div>
-        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 flex items-center gap-3.5">
-          <span class="w-9 h-9 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center shrink-0">✓</span>
-          <span class="font-medium">Direct doorstep pickup</span>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <a href="v.jpeg" download="Shri-Balaji-Visiting-Card.jpeg" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-sm shadow-sm transition-colors">
+            ⬇️ Download / Save Card
+          </a>
+          <button onclick="openSingleLightbox('v.jpeg', 'Shri Balaji Tour & Travels — Official Visiting Card')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-soft border border-gold text-navy font-bold text-sm hover:bg-gold hover:text-white transition-colors cursor-pointer">
+            🔍 Zoom Card
+          </button>
+          <button onclick="copyText('+91 97994 70694', 'Rajendra\'s number copied!')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-300 text-navy font-bold text-sm hover:border-navy transition-colors cursor-pointer">
+            📋 Copy Phone Number
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Smart Interactive WhatsApp Booking Form -->
-  <section id="book" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto reveal">
-    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-7 sm:p-10">
+  <!-- 8. Quick WhatsApp Booking Inquiry Form -->
+  <section id="book" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto reveal">
+    <div class="bg-white rounded-3xl border border-gold-border shadow-lg p-7 sm:p-10">
       <div class="text-center mb-8">
-        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-navy bg-indigo-50 px-3.5 py-1.5 rounded-full mb-3">Quick Booking</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-2">Send Your Trip Inquiry on WhatsApp</h2>
-        <p class="text-slate-500 text-sm sm:text-base">Fill in your details below and choose whether to message Rajendra (Primary) or Avinash (Secondary).</p>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Instant Booking</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-2">Quick WhatsApp Booking Inquiry</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Enter your trip details below and send directly to Rajendra (Primary) or Avinash (Secondary).</p>
       </div>
 
-      <form id="bookingForm" onsubmit="submitWhatsAppBooking(event)" class="space-y-5">
+      <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)" class="space-y-5">
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label for="pickup" class="block text-sm font-semibold text-navy mb-1.5">Pickup Location *</label>
-            <input type="text" id="pickup" required placeholder="e.g., Sikar / Laxmangarh / Home" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base" />
+            <input type="text" id="pickup" required placeholder="e.g., Mody University / Laxmangarh" class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-gold-border/80 focus:border-navy focus:ring-2 focus:ring-navy/10 outline-none text-sm" />
           </div>
           <div>
             <label for="destination" class="block text-sm font-semibold text-navy mb-1.5">Destination *</label>
-            <input type="text" id="destination" required placeholder="e.g., Jaipur Airport / Salasar / Delhi" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base" />
+            <input type="text" id="destination" required placeholder="e.g., Jaipur Airport / Sikar / Salasar" class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-gold-border/80 focus:border-navy focus:ring-2 focus:ring-navy/10 outline-none text-sm" />
           </div>
           <div>
-            <label for="travelDate" class="block text-sm font-semibold text-navy mb-1.5">Travel Date *</label>
-            <input type="date" id="travelDate" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base" />
-          </div>
-          <div>
-            <label for="vehicleSelect" class="block text-sm font-semibold text-navy mb-1.5">Vehicle Type</label>
-            <select id="vehicleSelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base bg-white">
+            <label for="vehicleSelect" class="block text-sm font-semibold text-navy mb-1.5">Vehicle Needed</label>
+            <select id="vehicleSelect" class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-gold-border/80 focus:border-navy outline-none text-sm">
               <option value="Cars (Sedans & SUVs)">Cars (Sedans &amp; SUVs)</option>
               <option value="Cruiser">Cruiser</option>
               <option value="Van">Van</option>
               <option value="Bus">Bus</option>
             </select>
           </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-5">
           <div>
-            <label for="tripType" class="block text-sm font-semibold text-navy mb-1.5">Trip Type</label>
-            <select id="tripType" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base bg-white">
-              <option value="Local Trip & City Travel">Local Trip &amp; City Travel</option>
-              <option value="Outstation & Long-Distance">Outstation &amp; Long-Distance</option>
-              <option value="Airport Pickup & Drop">Airport Pickup &amp; Drop</option>
-              <option value="Hospital Visit">Hospital Visit</option>
-              <option value="Group / Family / Wedding">Group / Family / Wedding</option>
-            </select>
-          </div>
-          <div>
-            <label for="recipient" class="block text-sm font-semibold text-navy mb-1.5">Send Inquiry To</label>
-            <select id="recipient" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/15 outline-none transition-all text-sm sm:text-base bg-white">
-              <option value="919799470694">Rajendra — Primary (+91 97994 70694)</option>
-              <option value="918690608489">Avinash — Secondary (+91 86906 08489)</option>
-            </select>
+            <label for="travelDate" class="block text-sm font-semibold text-navy mb-1.5">Travel Date *</label>
+            <input type="date" id="travelDate" required class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-gold-border/80 focus:border-navy outline-none text-sm" />
           </div>
         </div>
 
-        <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-          <button type="submit" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-base shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer">
-            💬 Send Booking on WhatsApp
+        <div>
+          <label for="recipient" class="block text-sm font-semibold text-navy mb-1.5">Send Message To</label>
+          <select id="recipient" class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-gold-border/80 focus:border-navy outline-none text-sm">
+            <option value="919799470694">Rajendra — Primary (+91 97994 70694)</option>
+            <option value="918690608489">Avinash — Secondary (+91 86906 08489)</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row justify-center gap-3">
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-sm sm:text-base shadow-md transition-all hover:-translate-y-0.5 cursor-pointer">
+            💬 Send Inquiry on WhatsApp
           </button>
-          <a href="tel:+919799470694" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-navy hover:bg-navy-light text-white font-bold text-base shadow-lg transition-all">
-            📞 Or Call Rajendra
+          <a href="tel:+919799470694" class="px-8 py-3.5 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-sm sm:text-base text-center shadow-md transition-colors">
+            📞 Call Rajendra Directly
           </a>
         </div>
-        <p id="formFeedback" class="hidden text-center text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-4"></p>
       </form>
     </div>
   </section>
 
-  <!-- Contact Section & On-Call Notice -->
+  <!-- 9. Rate Us on Google Section -->
+  <section id="reviews" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto reveal">
+    <div class="bg-gradient-to-br from-gold-soft via-white to-gold-soft rounded-3xl border-2 border-gold p-8 sm:p-10 text-center shadow-md">
+      <div class="text-2xl sm:text-3xl tracking-widest text-gold mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Enjoyed Your Journey With Us?</h2>
+      <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+        Thank you for supporting a local business serving Laxmangarh &amp; nearby cities since 2010. Your feedback helps families find a safe, reliable ride!
+      </p>
+      <a href="https://g.page/r/CT7ExohcHdcQEBM/review" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-navy hover:bg-navy-light text-ivory font-bold text-sm sm:text-base shadow-lg transition-transform hover:scale-105">
+        ⭐ Post a Review on Google
+      </a>
+    </div>
+  </section>
+
+  <!-- 10. Contact & On-Call Notice -->
   <section id="contact" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
     <div class="text-center mb-10">
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-2">Contact Us</h2>
-      <p class="text-slate-500">Available daily for calls and WhatsApp bookings.</p>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Get In Touch</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-2">Contact Us</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Near Mody University, Laxmangarh (Sikar), Rajasthan - 332311</p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-8">
-      <!-- Primary Contact: Rajendra -->
-      <div class="bg-white rounded-3xl p-8 shadow-lg border-2 border-gold relative text-center">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-soft text-navy mb-3">Primary Contact</span>
-        <h3 class="font-serif text-2xl font-bold text-navy mb-1">Rajendra</h3>
-        <p class="text-xl font-extrabold text-slate-900 mb-2">+91 97994 70694</p>
-        <p class="text-xs text-slate-500 mb-6">Available for calls and WhatsApp</p>
-        <div class="flex items-center justify-center gap-3">
-          <a href="tel:+919799470694" class="flex-1 py-3 rounded-full bg-gold hover:bg-gold-dark text-navy-dark font-bold text-sm transition-colors">📞 Call</a>
-          <a href="https://wa.me/919799470694" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-sm transition-colors">💬 WhatsApp</a>
+      <!-- Primary: Rajendra -->
+      <div class="bg-white rounded-3xl p-7 border-2 border-gold shadow-md text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold-soft text-navy text-[11px] font-bold uppercase tracking-widest mb-2">Primary Contact</span>
+        <h3 class="font-serif text-2xl font-bold text-navy">Rajendra</h3>
+        <p class="text-xl font-extrabold text-slate-900 mt-1 mb-5">+91 97994 70694</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <a href="tel:+919799470694" class="px-5 py-2.5 rounded-full bg-navy text-ivory font-bold text-sm hover:bg-navy-light transition-colors">📞 Call</a>
+          <a href="https://wa.me/919799470694" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-[#25D366] text-white font-bold text-sm hover:bg-[#1fb958] transition-colors">💬 WhatsApp</a>
+          <button onclick="copyText('+91 97994 70694', 'Rajendra\'s number copied!')" class="px-4 py-2.5 rounded-full bg-ivory border border-gold-border text-navy font-bold text-sm hover:bg-gold-soft transition-colors cursor-pointer">📋 Copy</button>
         </div>
       </div>
 
-      <!-- Secondary Contact: Avinash -->
-      <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200 text-center">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-slate-100 text-slate-600 mb-3">Secondary Contact</span>
-        <h3 class="font-serif text-2xl font-bold text-navy mb-1">Avinash</h3>
-        <p class="text-xl font-extrabold text-slate-900 mb-2">+91 86906 08489</p>
-        <p class="text-xs text-slate-500 mb-6">Available for calls and WhatsApp</p>
-        <div class="flex items-center justify-center gap-3">
-          <a href="tel:+918690608489" class="flex-1 py-3 rounded-full bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors">📞 Call</a>
-          <a href="https://wa.me/918690608489" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold text-sm transition-colors">💬 WhatsApp</a>
+      <!-- Secondary: Avinash -->
+      <div class="bg-white rounded-3xl p-7 border border-gold-border shadow-md text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-widest mb-2">Secondary Contact</span>
+        <h3 class="font-serif text-2xl font-bold text-navy">Avinash</h3>
+        <p class="text-xl font-extrabold text-slate-900 mt-1 mb-5">+91 86906 08489</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <a href="tel:+918690608489" class="px-5 py-2.5 rounded-full bg-navy text-ivory font-bold text-sm hover:bg-navy-light transition-colors">📞 Call</a>
+          <a href="https://wa.me/918690608489" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-[#25D366] text-white font-bold text-sm hover:bg-[#1fb958] transition-colors">💬 WhatsApp</a>
+          <button onclick="copyText('+91 86906 08489', 'Avinash\'s number copied!')" class="px-4 py-2.5 rounded-full bg-ivory border border-gold-border text-navy font-bold text-sm hover:bg-gold-soft transition-colors cursor-pointer">📋 Copy</button>
         </div>
       </div>
     </div>
 
-    <!-- On-Call Service Notice -->
-    <div class="bg-amber-50 border-2 border-gold/70 rounded-2xl p-6 text-center text-amber-950 shadow-sm">
-      <p class="font-bold text-sm uppercase tracking-wider mb-2 text-amber-800">ℹ️ Important Service Notice</p>
+    <!-- Amber-Gold On-Call Service Notice -->
+    <div class="bg-amber-50/90 border border-gold rounded-2xl p-6 text-center text-amber-950 shadow-sm">
+      <p class="font-bold text-xs uppercase tracking-[0.18em] text-crimson mb-2">On-Call Service Only</p>
       <p class="text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-        Kindly contact us first. We provide transportation services on call only and come directly to our customers. Please do not look for a walk-in office, as we do not have one. Map location is provided only for general reference. Our vehicles are dispatched on call, and pickup is provided directly from your location.
+        Kindly contact us first. We do not have a walk-in office—map location is for general reference only. Our vehicles are dispatched directly to your pickup location.
       </p>
     </div>
   </section>
 
-  <!-- Cultural Warm Welcome Strip -->
-  <section class="bg-navy text-white py-12 px-4 sm:px-6 text-center mt-8">
-    <div class="max-w-4xl mx-auto space-y-3">
-      <p class="text-lg sm:text-2xl font-bold text-gold leading-snug">
-        आपां री सेवा करबा खातर हमेसा खुश अने उत्साहित छां - आपां सूं मिलबा रो इंतज़ार छे।
+  <!-- 11. Cultural Welcome Footer Strip -->
+  <section class="bg-navy text-ivory py-12 px-4 sm:px-6 text-center mt-8 border-t-4 border-gold">
+    <div class="max-w-4xl mx-auto space-y-2.5">
+      <p class="font-serif text-lg sm:text-2xl font-bold text-gold-bright">
+        आपां री सेवा करबा खातर हमेसा खुश अने उत्साहित छां — आपां सूं मिलबा रो इंतज़ार छे।
       </p>
       <p class="text-base sm:text-lg text-slate-100 font-medium">
         आपकी सेवा के लिए हमेशा तत्पर और उत्साहित हैं।
       </p>
-      <p class="text-sm sm:text-base text-slate-300">
+      <p class="text-sm sm:text-base text-slate-300 italic">
         We're happy and excited to connect with you and make your journey comfortable.
       </p>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-navy-dark text-slate-400 text-center py-6 px-4 text-sm">
-    <p>&copy; 2026 Shri Balaji Tour &amp; Travels. All rights reserved.</p>
+  <footer class="bg-navy-dark text-slate-300 text-center py-5 px-4 text-xs sm:text-sm">
+    © Shri Balaji Tour &amp; Travels (Est. 2010). All rights reserved.
   </footer>
 
-  <!-- Floating Desktop WhatsApp Button -->
-  <a
-    href="https://wa.me/919799470694?text=Hello%20Shri%20Balaji%20Tour%20%26%20Travels%2C%20I%20want%20to%20inquire%20about%20a%20ride."
-    target="_blank"
-    rel="noopener"
-    aria-label="Chat on WhatsApp"
-    class="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2 px-5 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white font-bold shadow-2xl transition-transform hover:scale-105"
-  >
-    <span class="text-lg">💬</span>
-    <span class="text-sm">WhatsApp Us</span>
-  </a>
-
-  <!-- Sticky Mobile Action Bar -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 flex gap-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-    <a href="tel:+919799470694" class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-gold text-navy-dark font-bold text-sm shadow-sm">
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gold-border px-3 py-2.5 flex gap-2.5 shadow-[0_-4px_18px_rgba(27,36,91,0.1)]">
+    <a href="tel:+919799470694" class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-navy text-ivory font-bold text-sm shadow-sm">
       📞 Call Rajendra
     </a>
     <a href="https://wa.me/919799470694" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-sm">
@@ -629,120 +656,155 @@
     </a>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full">
-      <button onclick="closeLightbox()" aria-label="Close image preview" class="absolute -top-12 right-0 text-white hover:text-gold text-sm font-bold flex items-center gap-1.5 bg-white/10 px-4 py-2 rounded-full">
+  <!-- Lightbox Viewer (Gallery Prev/Next + Single Image Mode) -->
+  <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-[95] bg-navy-dark/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full text-center">
+      <button onclick="closeLightbox()" aria-label="Close lightbox" class="absolute -top-12 right-0 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">
         ✕ Close
       </button>
-      <img id="lightboxImg" src="" alt="Enlarged trip photo" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl bg-black" />
-      <p id="lightboxCaption" class="text-center text-slate-200 text-sm mt-3"></p>
+
+      <div class="relative flex items-center justify-center">
+        <button id="lbPrev" onclick="stepGallery(-1)" aria-label="Previous photo" class="hidden sm:flex absolute left-2 z-10 w-10 h-10 rounded-full bg-white/90 text-navy font-bold items-center justify-center shadow-lg hover:bg-gold hover:text-white transition-colors cursor-pointer">‹</button>
+        <img id="lightboxImg" src="" alt="Preview" class="w-full max-h-[76vh] object-contain rounded-2xl shadow-2xl bg-black/40 border border-gold/40" />
+        <button id="lbNext" onclick="stepGallery(1)" aria-label="Next photo" class="hidden sm:flex absolute right-2 z-10 w-10 h-10 rounded-full bg-white/90 text-navy font-bold items-center justify-center shadow-lg hover:bg-gold hover:text-white transition-colors cursor-pointer">›</button>
+      </div>
+
+      <p id="lightboxCaption" class="text-ivory text-sm mt-3 font-medium"></p>
+
+      <!-- Mobile Prev/Next controls -->
+      <div id="lbMobileNav" class="flex sm:hidden justify-center gap-4 mt-3">
+        <button onclick="stepGallery(-1)" class="px-5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold">‹ Prev</button>
+        <button onclick="stepGallery(1)" class="px-5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold">Next ›</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // Mobile menu toggle
+    // Mobile nav toggle
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Welcome Modal (shows once per session automatically)
+    const welcomeModal = document.getElementById('welcomeModal');
+    function openWelcomeModal() {
+      welcomeModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeWelcomeModal() {
+      welcomeModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      try { sessionStorage.setItem('sb_welcome_seen', '1'); } catch (e) {}
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (!sessionStorage.getItem('sb_welcome_seen')) {
+          setTimeout(openWelcomeModal, 350);
+        }
+      } catch (e) {
+        setTimeout(openWelcomeModal, 350);
+      }
+
+      // Default date to today
+      const dateInput = document.getElementById('travelDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+      }
     });
 
-    // Service tabs data
-    const serviceData = {
+    // Interactive Service Tabs
+    const services = {
       local: {
         icon: '🏙️',
         title: 'Local Trips & City Travel',
-        desc: 'Fast, clean, and reliable rides for daily errands, shopping, personal appointments, and local city travel—dispatched directly to your doorstep whenever you call.',
-        points: ['Doorstep pickup on call', 'Flexible waiting times', 'Well-maintained AC vehicles', 'Polite local drivers'],
-        tripType: 'Local Trip & City Travel'
+        desc: 'Reliable rides for daily errands, shopping, college or family visits in and around Laxmangarh & Sikar, dispatched directly to your doorstep on call.',
+        points: ['Direct doorstep pickup', 'Flexible waiting times', 'Clean, well-maintained cars', 'Polite local drivers']
       },
       outstation: {
         icon: '🛣️',
-        title: 'Outstation & Long-Distance Travel',
-        desc: 'Comfortable intercity and long-distance journeys across Rajasthan and nearby states. Experienced highway drivers ensure a safe, smooth trip for you and your family.',
-        points: ['One-way & round trips', 'Hill-station & highway ready', 'Clean, spacious interiors', 'Reliable long-route drivers'],
-        tripType: 'Outstation & Long-Distance'
+        title: 'Outstation Journeys',
+        desc: 'Comfortable intercity and long-distance travel across Rajasthan and nearby states with experienced highway and hill-station drivers.',
+        points: ['One-way & round trips', 'Hill-station & highway ready', 'Spacious family vehicles', 'Safe, punctual driving']
+      },
+      hospital: {
+        icon: '🏥',
+        title: 'Hospital Visits',
+        desc: 'Caring, smooth, and timely pickup and drop services for medical check-ups, hospital appointments, and patient travel.',
+        points: ['Gentle, safe driving', 'Quick on-call dispatch', 'Comfortable seating', 'Waiting support available']
       },
       airport: {
         icon: '✈️',
         title: 'Airport Pickup & Drop',
-        desc: 'Never worry about missing a flight or waiting outside the terminal after landing. We provide timely, punctual airport transfers tailored to your flight schedule.',
-        points: ['On-time flight coordination', 'Direct home-to-terminal drop', 'Ample luggage space', 'Stress-free arrival pickups'],
-        tripType: 'Airport Pickup & Drop'
-      },
-      hospital: {
-        icon: '🏥',
-        title: 'Hospital Pickup & Drop Services',
-        desc: 'Caring, punctual, and smooth transportation for doctor visits, hospital check-ups, and medical emergencies—focused on patient comfort and reliability.',
-        points: ['Gentle, safe driving', 'Quick on-call dispatch', 'Comfortable boarding & seating', 'Patient waiting support'],
-        tripType: 'Hospital Visit'
-      },
-      group: {
-        icon: '👨‍👩‍👧‍👦',
-        title: 'Travel for Families, Individuals & Groups',
-        desc: 'Whether it is a solo trip, a family pilgrimage, a wedding function, or a large group tour, we arrange the right car, Cruiser, van, or bus for your needs.',
-        points: ['Cars, Cruisers, vans & buses', 'Ideal for weddings & events', 'Religious & family tours', 'Customized group capacity'],
-        tripType: 'Group / Family / Wedding'
+        desc: 'Punctual airport transfers coordinated with your flight schedule so you never worry about reaching the terminal on time.',
+        points: ['On-time flight coordination', 'Direct home-to-terminal drop', 'Ample luggage space', 'Stress-free arrival pickup']
       }
     };
 
-    let currentTripType = serviceData.local.tripType;
-
     function switchService(key) {
-      const data = serviceData[key];
-      if (!data) return;
-      currentTripType = data.tripType;
-
-      document.getElementById('serviceIcon').textContent = data.icon;
-      document.getElementById('serviceTitle').textContent = data.title;
-      document.getElementById('serviceDesc').textContent = data.desc;
-      document.getElementById('servicePoints').innerHTML = data.points
-        .map(p => `<li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> ${p}</li>`)
+      const s = services[key];
+      if (!s) return;
+      document.getElementById('serviceIcon').textContent = s.icon;
+      document.getElementById('serviceTitle').textContent = s.title;
+      document.getElementById('serviceDesc').textContent = s.desc;
+      document.getElementById('serviceList').innerHTML = s.points
+        .map(p => `<li class="flex items-center gap-2"><span class="text-gold">◆</span> ${p}</li>`)
         .join('');
 
       document.querySelectorAll('.service-tab').forEach(btn => {
         if (btn.dataset.tab === key) {
-          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-navy text-gold shadow-md';
+          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-navy text-ivory shadow-sm transition-all cursor-pointer';
         } else {
-          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy';
+          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-navy border border-gold-border hover:border-navy transition-all cursor-pointer';
         }
       });
     }
 
-    function prefillTripType() {
-      const tripSelect = document.getElementById('tripType');
-      if (tripSelect) tripSelect.value = currentTripType;
+    // Fleet Card -> Scroll & Pre-select Vehicle in Form
+    function bookVehicle(vehicleName) {
+      const select = document.getElementById('vehicleSelect');
+      if (select) select.value = vehicleName;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${vehicleName} selected in booking form`);
     }
 
-    // Interactive vehicle selector
-    function selectVehicle(vehicleName, cardEl) {
-      document.querySelectorAll('.vehicle-card').forEach(card => {
-        card.classList.remove('selected');
-        const badge = card.querySelector('.select-badge');
-        badge.textContent = 'Tap to Select';
-        badge.className = 'select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500';
-      });
+    // Lightbox (Gallery & Visiting Card)
+    const galleryPhotos = [
+      { src: '3.jpeg', caption: 'Maruti Suzuki Ertiga — Scenic Mountain Highway (Side View)' },
+      { src: '4.jpeg', caption: 'Maruti Suzuki Ertiga RJ14 TG 9127 — Mountain Pass (Front View)' },
+      { src: '5.jpeg', caption: 'Maruti Suzuki Ertiga RJ14 TG 9127 — Outstation Valley Route (Rear View)' }
+    ];
+    let currentGalleryIdx = 0;
 
-      cardEl.classList.add('selected');
-      const activeBadge = cardEl.querySelector('.select-badge');
-      activeBadge.textContent = 'Selected';
-      activeBadge.className = 'select-badge text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold-soft text-navy';
-
-      const vehicleSelect = document.getElementById('vehicleSelect');
-      if (vehicleSelect) vehicleSelect.value = vehicleName;
+    function openGalleryLightbox(index) {
+      currentGalleryIdx = index;
+      const item = galleryPhotos[index];
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lbPrev').style.display = '';
+      document.getElementById('lbNext').style.display = '';
+      document.getElementById('lbMobileNav').style.display = '';
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    // Lightbox modal
-    function openLightbox(src, caption) {
-      const lb = document.getElementById('lightbox');
+    function openSingleLightbox(src, caption) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxCaption').textContent = caption;
-      lb.classList.remove('hidden');
+      document.getElementById('lbPrev').style.display = 'none';
+      document.getElementById('lbNext').style.display = 'none';
+      document.getElementById('lbMobileNav').style.display = 'none';
+      document.getElementById('lightbox').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    }
+
+    function stepGallery(dir) {
+      currentGalleryIdx = (currentGalleryIdx + dir + galleryPhotos.length) % galleryPhotos.length;
+      const item = galleryPhotos[currentGalleryIdx];
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxCaption').textContent = item.caption;
     }
 
     function closeLightbox() {
@@ -751,55 +813,69 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeWelcomeModal();
+      } else if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepGallery(1);
+        if (e.key === 'ArrowLeft') stepGallery(-1);
+      }
     });
 
-    // Smart WhatsApp Booking Form
-    function submitWhatsAppBooking(e) {
+    // Copy Phone Number helper (execCommand for iframe compatibility)
+    function copyText(text, msg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Copied!');
+      } catch (err) {
+        showToast('Number: ' + text);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // WhatsApp Booking Form
+    function sendWhatsAppBooking(e) {
       e.preventDefault();
       const pickup = document.getElementById('pickup').value.trim();
       const destination = document.getElementById('destination').value.trim();
-      const travelDate = document.getElementById('travelDate').value;
       const vehicle = document.getElementById('vehicleSelect').value;
-      const tripType = document.getElementById('tripType').value;
+      const travelDate = document.getElementById('travelDate').value;
       const recipient = document.getElementById('recipient').value;
-      const contactName = recipient === '919799470694' ? 'Rajendra' : 'Avinash';
+      const name = recipient === '919799470694' ? 'Rajendra' : 'Avinash';
 
-      const message =
-        `Hello ${contactName} (Shri Balaji Tour & Travels),\n` +
+      const msg =
+        `Namaste ${name} (Shri Balaji Tour & Travels),\n` +
         `I would like to book a vehicle:\n\n` +
-        `• Trip Type: ${tripType}\n` +
         `• Pickup: ${pickup}\n` +
         `• Destination: ${destination}\n` +
-        `• Date: ${travelDate}\n` +
-        `• Vehicle: ${vehicle}\n\n` +
+        `• Vehicle: ${vehicle}\n` +
+        `• Date: ${travelDate}\n\n` +
         `Please share availability and quote.`;
 
-      const url = `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener');
-
-      const feedback = document.getElementById('formFeedback');
-      feedback.textContent = `Opening WhatsApp to send your inquiry to ${contactName}...`;
-      feedback.classList.remove('hidden');
-    }
-
-    // Set default date picker minimum to today
-    const dateInput = document.getElementById('travelDate');
-    if (dateInput) {
-      const today = new Date().toISOString().split('T')[0];
-      dateInput.min = today;
-      dateInput.value = today;
+      window.open(`https://wa.me/${recipient}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
 
     // Scroll reveal observer
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
